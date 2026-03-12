@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Transfer Money</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI, sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff9966,#ff5e62);
+}
+
+.container{
+width:400px;
+background:white;
+padding:35px;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+text-align:center;
+}
+
+h1{
+color:#ff5e62;
+margin-bottom:10px;
+}
+
+.subtitle{
+font-size:14px;
+color:gray;
+margin-bottom:20px;
+}
+
+.input-group{
+margin:15px 0;
+text-align:left;
+}
+
+label{
+font-size:14px;
+font-weight:bold;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:5px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+input:focus{
+border-color:#ff5e62;
+outline:none;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:15px;
+border:none;
+border-radius:6px;
+background:#ff5e62;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#ff3b3f;
+}
+
+#message{
+margin-top:10px;
+font-weight:bold;
+}
+
+.links{
+margin-top:15px;
+}
+
+.links a{
+text-decoration:none;
+color:#ff5e62;
+font-weight:bold;
+margin:0 10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Transfer Money</h1>
+<p class="subtitle">Send money securely</p>
+
+<div class="input-group">
+<label>Receiver Email</label>
+<input type="email" id="receiverEmail" placeholder="Enter receiver email">
+</div>
+
+<div class="input-group">
+<label>Amount</label>
+<input type="number" id="amount" placeholder="Enter amount">
+</div>
+
+<button onclick="transfer()">Send Money</button>
+
+<p id="message"></p>
+
+<div class="links">
+<a href="dashboard.html">Dashboard</a>
+<a href="transactions.html">Transactions</a>
+</div>
+
+</div>
+
+<script>
+
+const API="http://localhost:5000/api";
+
+const senderEmail=localStorage.getItem("email");
+
+function transfer(){
+
+const receiverEmail=document.getElementById("receiverEmail").value;
+const amount=document.getElementById("amount").value;
+
+fetch(API+"/bank/transfer",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({senderEmail,receiverEmail,amount})
+
+})
+
+.then(res=>res.json())
+.then(data=>{
+
+document.getElementById("message").style.color="green";
+document.getElementById("message").innerText="Transfer Successful";
+
+})
+.catch(err=>{
+
+document.getElementById("message").style.color="red";
+document.getElementById("message").innerText="Transfer Failed";
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

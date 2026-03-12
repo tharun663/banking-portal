@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MyBank Transactions</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI, sans-serif;
+}
+
+body{
+min-height:100vh;
+background:linear-gradient(135deg,#11998e,#38ef7d);
+display:flex;
+justify-content:center;
+align-items:flex-start;
+padding:40px;
+}
+
+.container{
+width:900px;
+background:white;
+border-radius:15px;
+padding:30px;
+box-shadow:0 15px 40px rgba(0,0,0,0.3);
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.header h1{
+color:#11998e;
+}
+
+.back{
+text-decoration:none;
+background:#11998e;
+color:white;
+padding:8px 15px;
+border-radius:6px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+th,td{
+padding:12px;
+text-align:center;
+border-bottom:1px solid #ddd;
+}
+
+th{
+background:#11998e;
+color:white;
+}
+
+tr:hover{
+background:#f5f5f5;
+}
+
+.type-deposit{
+color:green;
+font-weight:bold;
+}
+
+.type-withdraw{
+color:red;
+font-weight:bold;
+}
+
+.type-transfer{
+color:#007bff;
+font-weight:bold;
+}
+
+.summary{
+display:flex;
+justify-content:space-around;
+margin-bottom:20px;
+}
+
+.card{
+background:linear-gradient(45deg,#00c6ff,#0072ff);
+color:white;
+padding:15px;
+border-radius:10px;
+width:180px;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<h1>Transaction History</h1>
+
+<a class="back" href="dashboard.html">Back</a>
+
+</div>
+
+<div class="summary">
+
+<div class="card">
+<h3>Total Deposits</h3>
+<p id="depositTotal">₹0</p>
+</div>
+
+<div class="card">
+<h3>Total Withdrawals</h3>
+<p id="withdrawTotal">₹0</p>
+</div>
+
+<div class="card">
+<h3>Total Transfers</h3>
+<p id="transferTotal">₹0</p>
+</div>
+
+</div>
+
+<table>
+
+<thead>
+<tr>
+<th>Type</th>
+<th>Amount</th>
+<th>Date</th>
+</tr>
+</thead>
+
+<tbody id="transactionTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+const API="http://localhost:5000/api";
+
+const email=localStorage.getItem("email");
+
+let depositTotal=0;
+let withdrawTotal=0;
+let transferTotal=0;
+
+loadTransactions();
+
+function loadTransactions(){
+
+fetch(API+"/bank/transactions/"+email)
+
+.then(res=>res.json())
+
+.then(data=>{
+
+const table=document.getElementById("transactionTable");
+
+table.innerHTML="";
+
+data.forEach(t=>{
+
+if(t.type==="deposit") depositTotal+=t.amount;
+if(t.type==="withdraw") withdrawTotal+=t.amount;
+if(t.type==="transfer") transferTotal+=t.amount;
+
+table.innerHTML+=`
+
+<tr>
+
+<td class="type-${t.type}">${t.type}</td>
+
+<td>₹${t.amount}</td>
+
+<td>${new Date(t.date).toLocaleDateString()}</td>
+
+</tr>
+
+`;
+
+});
+
+document.getElementById("depositTotal").innerText="₹"+depositTotal;
+document.getElementById("withdrawTotal").innerText="₹"+withdrawTotal;
+document.getElementById("transferTotal").innerText="₹"+transferTotal;
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

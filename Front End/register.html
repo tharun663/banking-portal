@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Portal Register</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI, sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff6a00,#ee0979,#00c6ff);
+background-size:400% 400%;
+animation:bgMove 10s infinite alternate;
+}
+
+@keyframes bgMove{
+0%{background-position:left}
+100%{background-position:right}
+}
+
+.container{
+width:380px;
+background:white;
+padding:35px;
+border-radius:15px;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+.logo{
+font-size:26px;
+font-weight:bold;
+color:#ff6a00;
+margin-bottom:5px;
+}
+
+.subtitle{
+font-size:14px;
+color:gray;
+margin-bottom:25px;
+}
+
+.input-group{
+margin:15px 0;
+}
+
+input{
+width:100%;
+padding:12px;
+border-radius:8px;
+border:1px solid #ccc;
+font-size:14px;
+transition:0.3s;
+}
+
+input:focus{
+border-color:#ff6a00;
+outline:none;
+box-shadow:0 0 5px rgba(255,106,0,0.4);
+}
+
+button{
+width:100%;
+padding:13px;
+border:none;
+border-radius:8px;
+font-size:16px;
+font-weight:bold;
+color:white;
+background:linear-gradient(45deg,#ff6a00,#ee0979);
+cursor:pointer;
+transition:0.3s;
+margin-top:10px;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+.login-link{
+margin-top:18px;
+font-size:14px;
+}
+
+.login-link a{
+text-decoration:none;
+color:#ee0979;
+font-weight:bold;
+}
+
+#message{
+margin-top:10px;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">MyBank</div>
+<p class="subtitle">Create your secure account</p>
+
+<div class="input-group">
+<input type="text" id="name" placeholder="Full Name">
+</div>
+
+<div class="input-group">
+<input type="email" id="email" placeholder="Email Address">
+</div>
+
+<div class="input-group">
+<input type="password" id="password" placeholder="Password">
+</div>
+
+<button onclick="register()">Create Account</button>
+
+<p class="login-link">
+Already have an account?
+<a href="index.html">Login</a>
+</p>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+
+function register(){
+
+const name=document.getElementById("name").value;
+const email=document.getElementById("email").value;
+const password=document.getElementById("password").value;
+
+fetch("http://localhost:5000/api/auth/register",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({name,email,password})
+
+})
+
+.then(res=>res.json())
+.then(data=>{
+
+document.getElementById("message").style.color="green";
+document.getElementById("message").innerText="Registration Successful ✔";
+
+})
+.catch(err=>{
+
+document.getElementById("message").style.color="red";
+document.getElementById("message").innerText="Error registering user";
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
